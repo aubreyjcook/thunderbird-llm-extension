@@ -1,0 +1,1 @@
+# thunderbird-llm-extension
