@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Thunderbird LLM",
+  "description": "Summarize emails, draft replies, and prioritize your inbox with any OpenAI-compatible LLM.",
+  "version": "1.0.0",
+  "author": "Aubrey",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "thunderbird-llm@local",
+      "strict_min_version": "128.0"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "64": "icons/icon-64.png",
+    "128": "icons/icon-128.png"
+  },
+  "background": {
+    "scripts": ["background.js"],
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "message_display_action": {
+    "default_title": "LLM Assist",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    },
+    "default_popup": "popup/message.html"
+  },
+  "permissions": [
+    "messagesRead",
+    "accountsRead",
+    "compose",
+    "storage",
+    "menus"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ]
+}

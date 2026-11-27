@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>LLM Prioritize</title>
+    <link rel="stylesheet" href="../shared/ui.css" />
+  </head>
+  <body>
+    <main class="wrap stack" style="max-width: 900px; margin: 0 auto">
+      <header class="stack">
+        <div>
+          <h1>Inbox prioritization</h1>
+          <p class="muted">
+            Scan your inbox and ask the LLM what deserves attention first.
+          </p>
+        </div>
+        <div class="row">
+          <button id="run" type="button">Prioritize inbox</button>
+          <button id="settings" class="secondary" type="button">Settings</button>
+        </div>
+        <div id="status" class="status" role="status"></div>
+      </header>
+
+      <section id="summaryPanel" class="panel" hidden>
+        <h2>Overview</h2>
+        <div id="summary" class="output"></div>
+      </section>
+
+      <section id="results" class="stack" aria-live="polite"></section>
+    </main>
+    <script type="module" src="prioritize.js"></script>
+  </body>
+</html>

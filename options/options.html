@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Thunderbird LLM Settings</title>
+    <link rel="stylesheet" href="../shared/ui.css" />
+  </head>
+  <body>
+    <main class="wrap stack" style="max-width: 640px; margin: 0 auto">
+      <header>
+        <h1>Thunderbird LLM</h1>
+        <p class="muted">
+          Connect any OpenAI-compatible endpoint (OpenAI, Azure OpenAI, Ollama,
+          LM Studio, etc.).
+        </p>
+      </header>
+
+      <section class="panel stack">
+        <label>
+          API base URL
+          <input id="baseUrl" type="text" placeholder="https://api.openai.com/v1" />
+        </label>
+        <label>
+          API key
+          <input id="apiKey" type="password" autocomplete="off" />
+        </label>
+        <label>
+          Model
+          <input id="model" type="text" placeholder="gpt-4o-mini" />
+        </label>
+        <label>
+          Max messages to triage
+          <input id="maxPrioritizeMessages" type="number" min="1" max="100" />
+        </label>
+        <label class="checkbox">
+          <input id="prioritizeUnreadOnly" type="checkbox" />
+          Prioritize unread inbox messages only
+        </label>
+
+        <div class="row">
+          <button id="save" type="button">Save</button>
+          <button id="test" class="secondary" type="button">Test connection</button>
+        </div>
+        <div id="status" class="status" role="status"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Privacy</h2>
+        <p class="muted">
+          Email content you summarize, draft, or triage is sent to the endpoint
+          configured above. Use a local model if you need data to stay on your
+          machine.
+        </p>
+      </section>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
